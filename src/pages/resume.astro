@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import { site, experience, education, skills } from '../data/site';
+---
+
+<Layout title={`Resume — ${site.name}`} description={`Experience, education, and skills for ${site.name}.`}>
+  <div class="page-shell inner-page">
+    <SectionLabel eyebrow="The practical bits" title="Resume" intro="A living record of things learned, things made, and a few things still in progress." />
+    <div class="resume-actions"><a class="button-link" href="/resume-placeholder.txt" download>Download résumé <span aria-hidden="true">↓</span></a><span>Last edited: whenever you replace this placeholder</span></div>
+
+    <section class="resume-section split-section">
+      <div class="section-index">01 / experience</div>
+      <div class="timeline">{experience.map((item) => <article class="timeline-item reveal"><p class="timeline-period">{item.period}</p><div><h2>{item.role}</h2><p class="timeline-company">{item.company}</p><p>{item.summary}</p></div></article>)}</div>
+    </section>
+
+    <section class="resume-section split-section">
+      <div class="section-index">02 / education</div>
+      <div class="simple-list">{education.map((item) => <article class="list-row reveal"><span>{item.period}</span><div><h2>{item.title}</h2><p>{item.place}</p></div></article>)}</div>
+    </section>
+
+    <section class="resume-section split-section">
+      <div class="section-index">03 / skills</div>
+      <div class="skill-cloud">{skills.map((skill, index) => <span class={`skill-pill skill-${index % 4}`}>{skill}</span>)}</div>
+    </section>
+  </div>
+</Layout>

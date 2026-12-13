@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`Connect — ${site.name}`} description={`Find and contact ${site.name}.`}>
+  <div class="page-shell inner-page connect-page">
+    <SectionLabel eyebrow="Open invitation" title="Connect" intro={site.availability} />
+    <div class="connect-hero"><p class="display-pull reveal">The internet is a big place.<br />Let’s make it feel smaller.</p><a class="email-link reveal" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a></div>
+    <div class="social-list">{site.socials.map((social, index) => <a class="social-row reveal" href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noreferrer' : undefined}><span>0{index + 1}</span><h2>{social.label}</h2><p>{social.handle}</p><span class="row-arrow">↗</span></a>)}</div>
+  </div>
+</Layout>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Collage from '../components/Collage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+const posts = (await getCollection('blog')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+---
+
+<Layout title={`${site.name} — ${site.title}`} description={site.tagline}>
+  <section class="home-hero page-shell">
+    <Collage />
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Hello, I’m Lokesh</p>
+      <h1>{site.tagline}</h1>
+      <p class="hero-subtitle">{site.title} · {site.location}</p>
+      <a class="button-link" href="/projects">Explore the work <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="home-intro page-shell split-section">
+    <div class="section-index">01 / intro</div>
+    <div class="intro-copy reveal">
+      <p class="display-pull">Making things is how I think out loud.</p>
+      <p>
+        I am Lokesh, an <strong>undergraduate researcher</strong> pursuing a B.Tech. at NIT Jalandhar, focused on <strong>building AI systems from first principles</strong> and sharing what I learn. My work explores <strong>Reinforcement Learning</strong>, <strong>Large Language Models</strong> - driven by hands-on experiments, open-source code, and technical blogs.
+      </p>
+      <a class="text-link" href="/resume">More about me <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="page-shell home-projects">
+    <div class="projects-bridge reveal">
+      <p>Here are some interesting things<br class="desktop-break" /> I’ve been <a href="/projects">working</a> on lately…</p>
+    </div>
+    <div class="project-grid">
+      {projects.slice(0, 3).map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </section>
+
+  <section class="page-shell home-blog">
+    <div class="section-bar"><div><p class="eyebrow">03 / from the notebook</p><h2>Recent notes</h2></div><a class="text-link" href="/blog">All writing <span aria-hidden="true">↗</span></a></div>
+    <div class="blog-grid">{posts.slice(0, 2).map((post, index) => <BlogCard post={post} featured={index === 0} />)}</div>
+  </section>
+
+  <section class="home-connect page-shell">
+    <p class="eyebrow">04 / come say hello</p>
+    <h2>Let’s make room<br />for a good conversation.</h2>
+    <a class="big-link" href="/connect">Find me here <span aria-hidden="true">↗</span></a>
+  </section>
+</Layout>

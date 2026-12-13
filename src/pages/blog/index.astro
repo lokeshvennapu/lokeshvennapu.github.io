@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const featured = posts.find((post) => post.data.featured) || posts[0];
+const archive = posts.filter((post) => post.id !== featured.id);
+---
+
+<Layout title={`Blog — ${site.name}`} description={`Notes and writing by ${site.name}.`}>
+  <div class="page-shell inner-page blog-page">
+    <SectionLabel eyebrow="Notes from along the way" title="Blog" intro="A notebook for questions, observations, and the occasional overthought side quest." />
+    {featured && <section class="featured-post"><BlogCard post={featured} featured /></section>}
+    <div class="archive-heading"><p class="eyebrow">The archive</p><span>{archive.length + (featured ? 1 : 0)} notes, give or take</span></div>
+    <div class="blog-archive">{archive.map((post) => <a class="archive-row reveal" href={`/blog/${post.id.replace(/\.mdx?$/, '')}`}><span>{post.data.date}</span><h2>{post.data.title}</h2><span>{post.data.category}</span><span class="row-arrow">↗</span></a>)}</div>
+  </div>
+</Layout>

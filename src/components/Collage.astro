@@ -1,0 +1,15 @@
+---
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['hero-collage', { compact }]} aria-hidden="true">
+  <div class="collage-paper collage-paper-a"></div>
+  <div class="collage-paper collage-paper-b"></div>
+  {/* Upper two photos: replace with your own personal photos */}
+  <div class="collage-photo collage-photo-d"><img src="/media/photo-03.svg" alt="" /></div>
+  <div class="collage-photo collage-photo-b"><img src="/media/photo-01.svg" alt="" /></div>
+  {/* Lower & side tech/editorial illustrations */}
+  <div class="collage-photo collage-photo-a"><img src="/media/hero-tech-1.jpg" alt="" /></div>
+  <div class="collage-photo collage-photo-c"><img src="/media/hero-tech-2.jpg" alt="" /></div>
+  <div class="collage-photo collage-photo-e"><img src="/media/hero-tech-3.svg" alt="" /></div>
+</div>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { site } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.date) - Number(a.data.date));
+const categories = [...new Set(projects.map((project) => project.data.category))];
+---
+
+<Layout title={`Projects — ${site.name}`} description={`A collection of projects by ${site.name}.`}>
+  <div class="page-shell inner-page projects-page">
+    <SectionLabel eyebrow="Selected experiments & outcomes" title="Projects" intro="A growing archive of made-up placeholders for now. Replace each one with the work you’re proudest of." />
+    <div class="filter-row" aria-label="Project categories"><span class="filter-label">Browse by</span><button class="filter-button active" data-filter="all">All</button>{categories.map((category) => <button class="filter-button" data-filter={category}>{category}</button>)}</div>
+    <div class="project-grid project-grid-large">{projects.map((project, index) => <div data-project-card data-category={project.data.category}><ProjectCard project={project} index={index} /></div>)}</div>
+  </div>
+  <script>
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...document.querySelectorAll<HTMLDivElement>('[data-project-card]')];
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.classList.toggle('active', item === button));
+      cards.forEach((card) => { card.hidden = (button.dataset.filter || 'all') !== 'all' && card.dataset.category !== button.dataset.filter; });
+    }));
+  </script>
+</Layout>

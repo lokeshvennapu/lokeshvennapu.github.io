@@ -1,0 +1,17 @@
+---
+const { project, index = 0 } = Astro.props;
+---
+
+<a class={`project-card project-card-${index % 3} reveal`} href={`/projects/${project.id.replace(/\.mdx?$/, '')}`}>
+  <div class="project-card-image" style={`--card-accent: ${project.data.accent || '#D96E54'}`}>
+    <img src={project.data.cover} alt="" loading="lazy" />
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="project-card-meta">
+    <div>
+      <h3>{project.data.title}</h3>
+      <p>{project.data.deck}</p>
+    </div>
+    <span>{project.data.date}</span>
+  </div>
+</a>

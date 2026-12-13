@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id.replace(/\.mdx?$/, '') }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Layout title={`${project.data.title} — ${site.name}`} description={project.data.deck}>
+  <article class="page-shell detail-page">
+    <a class="back-link" href="/projects">← All projects</a>
+    <header class="detail-header reveal"><p class="eyebrow">{project.data.category} · {project.data.date}</p><h1>{project.data.title}</h1><p class="detail-deck">{project.data.deck}</p></header>
+    <div class="detail-hero"><img src={project.data.cover} alt="" /></div>
+    <div class="detail-meta"><div><span>Role</span><strong>{project.data.role}</strong></div><div><span>Tools</span><strong>{project.data.tools.join(' · ')}</strong></div><div><span>Links</span><strong>{project.data.demo ? <a href={project.data.demo}>Live demo ↗</a> : 'Add link later'}</strong></div></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Layout>

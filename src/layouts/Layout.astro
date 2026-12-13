@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import '@fontsource/instrument-serif/400.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BackgroundMotion from '../components/BackgroundMotion.astro';
+
+const { title = 'Lokesh Vennapu — Student & maker', description = 'The personal website of Lokesh Vennapu.' } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : preferred;
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="paper-glow paper-glow-one" aria-hidden="true"></div>
+    <div class="paper-glow paper-glow-two" aria-hidden="true"></div>
+    <BackgroundMotion />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
