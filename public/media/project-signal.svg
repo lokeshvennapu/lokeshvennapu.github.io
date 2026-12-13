@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840">
   <defs>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="1" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer>
     </filter>
+    <pattern id="grain-tile" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" filter="url(#grain)"/>
+    </pattern>
   </defs>
   <rect width="1200" height="840" fill="#294d5b"/>
   <circle cx="885" cy="420" r="245" fill="#c9dde6" opacity="0.16"/>
@@ -26,5 +29,5 @@
   <path d="M265 420 C400 310 545 530 710 420 C780 374 830 402 885 420" fill="none" stroke="#e4b74e" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M180 420 L1080 420" fill="none" stroke="#f1e7d0" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 8"/>
   <circle cx="885" cy="420" r="210" fill="none" stroke="#f1e7d0" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="10 12"/>
-  <rect width="1200" height="840" filter="url(#grain)"/>
+  <rect width="1200" height="840" fill="url(#grain-tile)"/>
 </svg>

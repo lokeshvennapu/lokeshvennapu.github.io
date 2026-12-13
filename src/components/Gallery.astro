@@ -6,7 +6,7 @@ const { photos } = Astro.props as { photos: Photo[] };
 <div class="gallery-grid">
   {photos.map((photo, index) => (
     <button class={`gallery-item ${photo.className} reveal`} type="button" data-gallery-item data-src={photo.src} data-title={photo.title} data-location={photo.location} data-index={index}>
-      <img src={photo.src} alt={photo.alt} loading={index < 3 ? 'eager' : 'lazy'} />
+      <img src={photo.src} alt={photo.alt} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
       <span class="gallery-caption"><strong>{photo.title}</strong><small>{photo.location} · {photo.year}</small></span>
     </button>
   ))}

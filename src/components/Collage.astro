@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import heroTech1 from '../assets/hero-tech-1.jpg';
+import heroTech2 from '../assets/hero-tech-2.jpg';
+
 const { compact = false } = Astro.props;
 ---
 
@@ -6,10 +10,10 @@ const { compact = false } = Astro.props;
   <div class="collage-paper collage-paper-a"></div>
   <div class="collage-paper collage-paper-b"></div>
   {/* Upper two photos: replace with your own personal photos */}
-  <div class="collage-photo collage-photo-d"><img src="/media/photo-03.svg" alt="" /></div>
-  <div class="collage-photo collage-photo-b"><img src="/media/photo-01.svg" alt="" /></div>
+  <div class="collage-photo collage-photo-d"><img src="/media/photo-03.svg" alt="" width="142" height="176" decoding="async" /></div>
+  <div class="collage-photo collage-photo-b"><img src="/media/photo-01.svg" alt="" width="132" height="162" decoding="async" /></div>
   {/* Lower & side tech/editorial illustrations */}
-  <div class="collage-photo collage-photo-a"><img src="/media/hero-tech-1.jpg" alt="" /></div>
-  <div class="collage-photo collage-photo-c"><img src="/media/hero-tech-2.jpg" alt="" /></div>
-  <div class="collage-photo collage-photo-e"><img src="/media/hero-tech-3.svg" alt="" /></div>
+  <div class="collage-photo collage-photo-a"><Image src={heroTech1} width={320} format="webp" quality={82} alt="" loading="eager" decoding="async" /></div>
+  <div class="collage-photo collage-photo-c"><Image src={heroTech2} width={380} format="webp" quality={82} alt="" loading="eager" decoding="async" /></div>
+  <div class="collage-photo collage-photo-e"><img src="/media/hero-tech-3.svg" alt="" width="168" height="124" decoding="async" /></div>
 </div>

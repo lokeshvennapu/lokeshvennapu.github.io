@@ -13,7 +13,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -21,6 +21,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
     <meta property="og:type" content="website" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/SFUIDisplay-Regular.otf" as="font" type="font/otf" crossorigin />
     <title>{title}</title>
     <script is:inline>
       (() => {

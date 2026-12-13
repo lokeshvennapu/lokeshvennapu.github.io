@@ -123,6 +123,10 @@ const socialIcons = [
     window.addEventListener('resize', () => {
       if (window.innerWidth > 800) closeMenu(false);
     });
+    window.addEventListener('pageshow', () => {
+      closeMenu(false);
+      document.body.classList.remove('no-scroll');
+    });
   }
 
   const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -133,10 +137,12 @@ const socialIcons = [
     themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   };
   syncThemeButton();
+  window.addEventListener('pageshow', syncThemeButton);
   themeToggle?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     localStorage.setItem('theme', next);
     syncThemeButton();
+  window.addEventListener('pageshow', syncThemeButton);
   });
 </script>

@@ -4,7 +4,7 @@ const { post, featured = false } = Astro.props;
 
 <a class:list={['blog-card', { featured, reveal: true }]} href={`/blog/${post.id.replace(/\.mdx?$/, '')}`}>
   <div class="blog-card-image">
-    <img src={post.data.cover} alt="" loading="lazy" />
+    <img src={post.data.cover} alt="" loading="lazy" decoding="async" />
   </div>
   <div class="blog-card-copy">
     <p class="eyebrow">{post.data.category} · {post.data.readTime}</p>
